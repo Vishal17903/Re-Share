@@ -1,0 +1,105 @@
+
+footer {
+    width: 100vw;
+    height: 100vh;
+    background-color: #52e973; /* light orange */
+    color: black; /* White Text */
+    padding: 0px 0px 0px 0px;
+    font-family: Arial, sans-serif;
+}
+footer #f{
+    color: black;
+    font-size: 24px;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.footer-section {
+    padding-left: 80px;
+    flex: 1 1 100px;
+    margin: 3px;
+}
+.footer-section h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #000000;
+    display: inline-block;
+}
+
+.footer-section p,
+.footer-section ul {
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style-type: none;
+}
+
+.footer-section ul li {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif bold;
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #3c3c3c;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.footer-section .social-icon{
+    display: flex;
+}
+.social-icon {
+    font-size: 28px;
+    display:flex;
+    margin-right: 15px;
+    color: #0f0e0e;
+    text-decoration: none;
+}
+.fa-facebook:hover{
+    border-radius: 50%;
+    background-color: rgb(255, 248, 248);
+    color: rgb(0, 123, 255);
+}
+.fa-twitter:hover{
+    color: rgb(0, 247, 255);
+}
+.fa-instagram:hover{
+    color: rgb(232, 89, 108);
+}
+.fa-linkedin:hover{
+    background-color: white;
+    color: blue;
+}
+.footer-bottom {
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #164827; /* Even Darker orange */
+    margin-top: 0px;
+    border-top: 1px solid #ffffff;
+}
+.footer-bottom i{
+    padding-left: 1%;
+    font-size: 20px;
+}
+.footer-bottom p {
+    color: white;
+    margin-top: 0px;
+    padding-top: 0px;
+    padding-bottom: 5%;
+    font-size: 15px;
+}

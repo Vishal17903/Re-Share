@@ -1,0 +1,683 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+/* header nav division*/
+body{
+    height: 100%;
+    width: 100%;
+}
+
+.nav{
+   
+   z-index: 1000; 
+   width: 100%;
+    margin-top: 0%;
+    display: flex;
+    background-color: rgb(84, 203, 84);
+    height: 70px;
+    padding-top: 0%;
+    justify-content: center;
+    position: sticky;  
+    top: 0;
+    left: 0;  
+}
+
+ #logo{
+  margin-top: 0;
+  margin-left: 40%;
+  padding-right: 0px;
+  height: 90px;
+}
+
+/* list of Header */
+.nav ul{
+  margin-right: 1%;
+    padding-left: 28%;
+    margin-top: 1%;
+    align-items: right;
+    text-align: right;
+    font-size: 22px;
+    font-family: 'Lucida Sans', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; 
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+.nav ul li:hover{
+  height: 70%;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 7px;
+  width: 100% fit-content;
+}
+
+.fa-book{
+  font-size: 29px;
+  margin-top: 0%;
+}
+
+#cartcount{
+  position: absolute;
+   top: 0; 
+   right: 0; 
+   background-color:  rgb(84, 203, 84);
+   /* border: 2px solid black;  */
+   border-radius: 50%; 
+   padding: 5px 10px; 
+  font-size: 15px;
+  color: white;
+}
+/* book card */
+.book-card {
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  text-align: center;
+  background: #f9f9f9;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+}
+
+.book-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.container10, .container11, .container12 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* Dropdown menu styles */
+/* Dropdown container */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown menu styling */
+.dropdown-menu {
+  display: none; /* Initially hidden */
+  position: absolute;
+  top: 30px; /* Adjust so it appears below the icon */
+  right: 0;
+  background-color: rgb(244, 251, 245);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  min-width: 140px;
+  z-index: 1000; /* Higher than carousel */
+  padding: 5px 0;
+}
+
+/* Show dropdown on hover */
+.user-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Dropdown items styling */
+.dropdown-menu a {
+  display: block;  /* Make items vertical */
+  padding: 10px 15px;
+  color: black;
+  text-decoration: none;
+  text-align: left;
+  transition: 0.3s;
+  font-size: 14px;
+  font-family: Georgia, 'Times New Roman', Times, serif bold;
+}
+
+/* Hover effect */
+.dropdown-menu a:hover {
+  background-color: #5beb7f;
+  color: rgb(243, 237, 237);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+/* Style for dropdown button */
+.dropbtn {
+    text-decoration: none;
+    color: #333;
+    font-size: 23px;
+    font-family: 'Lucida Sans', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; 
+    cursor: pointer;
+    padding: 12px 15px;
+    display: flex;
+    border-radius: 5px;
+}
+
+/* Default state */
+.dropbtn i {
+    transition: transform 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Rotate the arrow when hovering */
+.dropdown:hover .dropbtn i {
+    transform: rotate(180deg);
+}
+
+
+/* Dropdown content initially hidden */
+.dropdown-content {
+  display: none; /* Initially hidden */
+  position: absolute;
+  top: 50px; /* Adjust so it appears below the icon */
+  right: 0;
+  background-color: rgb(244, 251, 245);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  min-width: 140px;
+  z-index: 1000; /* Higher than carousel */
+  padding: 5px 0;
+}
+
+/* Individual dropdown items */
+.dropdown-content a {
+  display: block;  /* Make items vertical */
+  padding: 10px 15px;
+  color: black;
+  text-decoration: none;
+  text-align: left;
+  transition: 0.3s;
+  font-size: 14px;
+  font-family: Georgia, 'Times New Roman', Times, serif bold;
+}
+
+
+/* Hover effect for dropdown items */
+.dropdown-content a:hover {
+    background-color: #30c956;
+    color: white;
+}
+
+/* Show dropdown when hovering over the dropdown li */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* Ensure navbar is above carousel *
+
+/* Lower z-index for carousel so dropdown appears above */
+.carousle {
+  margin-top: 10px;
+  margin-left: 0%;
+  padding-right: 0%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+  /* Ensure dropdown is not clipped */
+}
+
+
+/* Tag line*/
+.wrap{
+  gap: 750px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns:  250px;
+  justify-items: stretch;
+  animation:  slide 12s linear infinite;
+}
+.wrap img{
+  width: 950px;
+  height: 400px;
+  border-radius: 15px;
+  object-fit: cover;
+
+}
+@keyframes slide{
+  to{
+    translate: calc(-4 * 500px );
+  }
+}
+.tagline{
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+/* Various Button section*/
+.btns{
+  text-align: center;
+  
+}
+.btns button {
+  border-radius: 7px;
+  text-align: center;
+  height: 35px;
+  width: 80px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.btns button:hover {
+  color: aliceblue;
+  background-color: rgb(27, 189, 27);
+}
+
+
+.products{
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.container {
+  border: 1px solid #a7a4a4;
+  border-radius: 8px;
+  margin: 10px;
+  padding: 30px;
+  padding-top: 0.5%;
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-bottom: 1%;
+  width: 200px;
+  justify-content: center;
+  /* height: 90vh; */
+  text-align: center;
+
+}
+/* BCA container */
+.container10{
+  border-radius: 8px;
+  margin: 0px;
+  padding: 30px;
+  padding-top: 0.5%;
+  padding-left: 0%;
+  padding-right: 0%;
+  padding-bottom: 1%;
+  width: 100vw;
+  display: flex;
+  /* height: 90vh; */
+  text-align: center;
+  justify-content: center;
+
+}
+/* B.com container */
+.container11{
+  border-radius: 8px;
+  margin: 0px;
+  padding: 30px;
+  padding-top: 0.5%;
+  padding-left: 0%;
+  padding-right: 0%;
+  padding-bottom: 1%;
+  width: 100vw;
+  display: flex;
+  /* height: 90vh; */
+  text-align: center;
+  justify-content: center;
+
+}
+/* BBA container */
+.container12{
+  border-radius: 8px;
+  margin: 0px;
+  padding: 30px;
+  padding-top: 0.5%;
+  padding-left: 0%;
+  padding-right: 0%;
+  padding-bottom: 1%;
+  width: 100vw;
+  display: flex;
+  /* height: 90vh; */
+  text-align: center;
+  justify-content: center;
+
+}
+
+.bca-cont {
+  width:100%;
+  justify-content: center;
+}
+
+.product-image {
+  border-radius: 5px;
+  width: 100% ;
+  height: 70%;
+}
+
+.details {
+  margin-top: 10px;
+}
+
+.price {
+  font-size: 1.2em;
+  color: #333;
+}
+
+.add-to-cart {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+  background-color: #218838;
+}
+
+.product-list{
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.innerContainer {
+  height:30px;
+}
+.sellerinnerCont {
+  height:50px;
+
+}
+/* //////////////// */
+.container2 {
+  position:absolute;
+  left: 0;
+  top:20vh;
+  height: 60vh;
+  /* width:30%; */
+  justify-content: center;
+  display:none;
+  z-index: 999;
+  padding: 20px;
+  border-radius: 10px;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.126); */
+  border-color: #000000;
+  background-color: #fff;
+  /* width: 600px; */
+  margin-left: 35%;
+  padding: 20px;
+  border: 1px solid #000000;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+
+}
+.container2 #forgotPasswordBlock{
+  height: 70vh;
+}
+
+.sellercontainer {
+  width: 500px;
+  position:absolute;
+  left: 0;
+  top:20vh;
+  height: 60vh;
+  /* width:30%; */
+  justify-content: center;
+  display:none;
+  z-index: 999;
+  padding: 20px;
+  border-radius: 10px;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.126); */
+  border-color: #000000;
+  background-color: #fff;
+  /* width: 600px; */
+  margin-left: 35%;
+  padding: 20px;
+  border: 1px solid #000000;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+
+}
+
+.form-block {
+  display: none;
+}
+.form-block.active {
+  display: block;
+}
+
+ .tabs {
+  font-weight: bold;
+  font-size: 25px;
+  display: flex;
+  justify-content: space-around;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.tabs div {
+  padding: 10px;
+  border-bottom: 2px solid transparent;
+}
+.tabs .active-tab {
+  border-bottom: 2px solid #0b6329;
+  color:#0b6329;
+}
+.tabs .inactive-tab {
+  color: #2f2d2d;
+}
+ 
+
+#loginForm, #signupForm,  #forgotPasswordForm label{
+  /* width: 450px; */
+  padding-left: 8px;
+  padding-right: 40px;
+}
+#loginForm, #signupForm,  #forgotPasswordForm input{
+  width: 430px;
+}
+.log{
+  margin-left:8%;
+}
+/*  */
+#sendOtp{
+  margin-left: 25%;
+  padding: 10px 20px;
+  border-radius: 5px;
+  width: 200px;
+}
+
+.add-book{
+  padding: 10px 20px;
+}
+#bookForm, label{
+  font-size: 20px;
+  
+}
+#bookForm, input{
+  width: 100%;
+}
+.book-sub{
+  margin-left: 40%;
+  font-size: 18px;
+  width: 90px;
+  height: 30px;
+  border-radius: 5px;
+}
+#icon{
+  font-size: 22px;
+  margin-left: 90%;
+  margin-right: 5%;
+  justify-content: right;
+  /*margin-left: 95%;*/
+  padding-bottom: 0%;
+  color: #5b4e4e;
+}
+#icon:hover{
+  padding-right: 0%;
+  padding-left: 0%;
+  height: 16px;
+  width: 3%;
+  color: #000000;
+  cursor: pointer;
+}
+.container3 {
+  display:absolute;
+  top:0;
+  left:0;
+  width:100vw;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.log{
+  font-size: 18px;
+  border-color: #000000;
+  padding: 10px;
+  background-color: rgba(197, 188, 188, 0.573);
+  color: #000000;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  color: white;
+  background-color: #45eb61;
+}
+
+
+
+/*  steps cotainer      */
+.sell-steps, .Buy-steps {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: #ffffff;
+  border-bottom: 2px solid #ddd;
+}
+
+.sell-steps h2 {
+  font-size: 28px;
+  color: #333;
+  text-decoration: underline;
+  text-decoration-color: rgb(3, 111, 3);
+  text-decoration-style: solid; /* Options: solid, double, dotted, dashed, wavy */
+}
+
+.sell-steps h2 span {
+  background: linear-gradient( rgb(26, 130, 44), rgb(128, 236, 164));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip:text;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.sell-steps, .Buy-steps p {
+  font-size: 18px;
+  color: #5d5757;
+  margin: 10px 0;
+}
+
+.sell-steps, .Buy-steps p .highlight {
+  color: #726e68;
+  font-style:normal;
+  font-size: 25px;
+}
+.steps-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 50px 20px;
+}
+
+.step-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  padding: 0px 50px 40px;
+  text-align: center;
+  border: #d2cbcb 1px solid;
+}
+
+.step-card img {
+  margin-right: 0%;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 15px;
+}
+
+.step-number {
+
+  margin-left: 80%;
+  display: inline-block;
+  background-color: #045916;
+  color: #fff;
+  padding: 20px 10px 20px;
+  border-radius: 3px;
+  font-size: 14px;
+  margin-bottom: 1px;
+}
+
+.step-card h3 {
+  font-size: 20px;
+  margin: 10px 15px 0px;
+  color: #333;
+}
+
+.step-card p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.steps-container:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* buy steps */
+.Buy-steps h2 {
+  font-size: 28px;
+  color: #333;
+  text-decoration: underline;
+  text-decoration-color: rgb(3, 111, 3);
+  text-decoration-style: solid; /* Options: solid, double, dotted, dashed, wavy */
+}
+
+.Buy-steps h2 span {
+  background: linear-gradient( rgb(26, 130, 44), rgb(128, 236, 164));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip:text;
+  font-weight: bold;
+  display: inline-block;
+}
+@media (max-width: 768px) {
+  .steps-container {
+      flex-direction: column;
+      align-items: center;
+  }
+.step-card {
+      width: 90%;
+  }
+}
+
+
+/* end of sell-steps container */
+

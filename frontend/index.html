@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-Share</title>
+    <link rel="icon" href="img/Re-SHARE.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+     crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    #acounts.fpass{
+        font-size: 15px;
+        
+    }
+   .fpass {
+        display: block;
+        
+        margin-top: 10px;
+        color: #007bff; /* Same blue color for the "Back to Sign Up" link */
+        text-decoration: none;
+        font-size: 16px;
+    }
+    .fpass{
+        margin-top: 5%;
+        margin-left: 30%;
+    }
+
+    #forgotPasswordBlock .fpass:hover {
+        text-decoration: underline;
+    }
+/* Hero Section */
+.hero {
+    text-align:center;
+    margin-left: 0%;
+    width: 100%; /* Ensures full width */
+    padding: 0px 0px; /* Adds spacing on left & right */
+
+    color: rgb(66, 62, 62);
+    text-align: center;
+}
+.hero .hero-container {
+    margin-right: 0%;
+    width: 100%;
+    margin: auto;
+    height: auto;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero .subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin: 20px 0;
+    color: #ffe5b4;
+}
+
+/* CTA Button */
+.cta-button {
+    display: inline-block;
+    margin-top: 0px;
+    padding: 12px 25px;
+    background-color: #ff9f1c;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s ease-in-out;
+}
+
+.cta-button:hover {
+    background-color: #ff6b00;
+    transform: scale(1.05);
+}
+/* latest */
+   
+</style>
+
+<body>
+    <!-- Header section-->
+        <div class="nav" id="nav" onload="loop()">
+            <div class="rightlist">
+
+                
+                <ul style="margin-left: 0px;">
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Categories <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content" id="courseDropdown">
+                            <a href="#b.com-cont">B.COM</a>
+                            <a href="#bba-cont">BBA</a>
+                            <a href="#bca-cont">BCA</a>
+                            
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        <!--  here it was an h2 tag of Re-SHARE name--><img id="logo" src="img/Re-SHARE.png"> 
+        <ul style="left: 800px;">
+            <li onclick="scrollToTop()">Home</li>
+            <li onclick="pay()">Payment</li>
+        
+            <!-- User Icon with Dropdown -->
+            <li class="user-dropdown">
+                <i class="fa-solid fa-user" onclick="toggleDropdown()"></i>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a onclick="log()">Login/SignUp </a>
+                    <a onclick="sell()">Seller dashboard</a>
+                </div>
+            </li>
+        
+            <!-- Book Cart Icon -->
+            <li>
+                <i class="fa-solid fa-book" onclick="view()">
+                    <span id="cartcount"></span>
+                </i>
+            </li>
+        </ul>
+        
+        
+        
+        </div>
+    
+    <!--Images slide-show -->
+  <div class="carousle" id="carousle">
+    <div class="wrap">
+      <img src="img/b-4.jpg" alt=""/>
+      <img src="img/b-1.jpg" alt=""/>
+      <img src="img/b-4.jpg" alt=""/>
+      <img src="img/b-2.jpg" alt=""/>
+      <img src="img/b-3" alt="" />
+      <img src="img/b-4.jpg" alt=""/>
+    </div>
+  </div>
+  <!-- Tag line -->
+  <h2 class="tagline">#"Re-Share: Affordable Books for Every Student's Journey"</h2>
+    <!-- Various Button section-->
+    <div class="btns" id="btns">
+        <button class="btn1" type="button" onclick="log()">Login</button>
+        <button class="btn1" type="button" onclick="buy()">Buy</button>
+        <button class="btn1" type="button" onclick="sell()">Sell</button>
+    </div>
+    
+<!-- scroll bar -->
+<iframe src="New-scroll.html" width="95%" height="450px" frameborder="0" scrolling="no"></iframe>
+
+
+    <iframe src="hero.html" width="95%" height="500px" frameborder="0" scrolling="no"></iframe>
+    
+<div class="container2" id="container2">
+<div class="innerContainer">
+    <i class="fa-solid fa-x" onclick="log()" id="icon"></i>
+    
+    <div class="tabs">
+        <div id="loginTab" class="active-tab" onclick="switchForm('login')">Login / SignUp</div>
+    </div>
+
+    <div id="loginBlock" class="form-block active">
+        <form id="loginForm" style="margin-top: 10%;">
+            <label for="loginContact">Phone Number:</label>
+            <input type="text" id="loginContact" name="contact" required oninput="this.value = this.value.slice(0, 10)">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="log">Login</button>
+                <div id="acounts" style="display: flex;">
+
+                    <a class="fpass" href="javascript:void(0);" onclick="switchForm('signup')" style="margin-left: 40%;"> create an Account</a>
+                </div>
+            
+        </form>
+    </div>
+
+    <div id="signupBlock" class="form-block">
+        <form id="signupForm" style="margin-top: 10%;">
+            <label for="username">Name:</label>
+            <input type="text" id="username" required>
+    
+            <label for="signupContact">Phone Number:</label>
+            <input type="text" id="signupContact" name="contact" required oninput="this.value = this.value.slice(0, 10)">
+
+    
+            <label for="signupPassword">Password:</label>
+            <input type="password" id="signupPassword" name="signupPassword" required>
+    
+            <button type="submit" class="log" onclick="signup()">Sign Up</button>
+            <a class="fpass" href="javascript:void(0);" onclick="switchForm('login')" style="text-align: center;margin-left: 5%;">Back to Login</a>
+        </form>
+    </div>
+
+  
+    </div>   
+</div>
+
+    
+    <div class="sellercontainer" id="sellercontainer">
+       <div class="sellerinnercont">
+    <i class="fa-solid fa-x" onclick="sell()" id="icon"></i>
+    <div class="tabs">
+        <div id="loginTab" class="active-tab" onclick="swiftForm('login')">Seller Login / Sign Up</div>
+    </div>
+    
+    <!-- Seller Login Form -->
+    <div id="loginseller" class="form-block active">
+        <form id="sellerLoginForm" style="margin-top: 10%; width: 400px;" onsubmit="sellerLogin(event)">
+            <label for="login-email">E-mail:</label>
+            <input type="email" id="login-email" placeholder="Email" required>
+    
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" placeholder="Password" required>
+    
+            <button type="submit" class="log" onclick="loginSeller()">Login</button>
+            <div id="accounts" style="display: flex;">
+               <a class="fpass" href="javascript:void(0);" onclick="swiftForm('signup')" style="margin-left:40%;">Create an Account</a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Seller Signup Form -->
+    <div id="signupseller" class="form-block">
+        <form id="sellerSignupForm" style="margin-top: 10%; width: 400px;" onsubmit="sellerSignup(event)">
+            <label for="signup-name">Full Name:</label>
+            <input type="text" id="signup-name" placeholder="Full Name" required>
+    
+            <label for="signup-email">E-mail:</label>
+            <input type="email" id="signup-email" placeholder="Email" required>
+
+            <label for="signup-password">Password:</label>
+            <input type="password" id="signup-password" placeholder="Password" required>
+    
+            <button type="submit" class="log" onclick="registerSeller()">Sign Up</button>
+            <a class="fpass" href="javascript:void(0);" onclick="swiftForm('login')" style="text-align: center;margin-left: 5%;">Back to Login</a>
+        </form>
+    </div>
+    </div>
+    </div>
+    <!-- ////////////////////////// -->
+     <div class="container3" id="container">
+        <section class="bca" id="bca-cont">
+        <h3 style="text-align: center; font-size: 25px; padding-top: 1%;">B C A</h3>
+
+        <div class="container10" id="container10" >
+           
+        </div> 
+        
+        
+    </section>
+     </div>
+<hr> 
+<div class="container3" id="container">
+    <section class="b.com" id="b.com-cont">
+        <h3 style="text-align: center; font-size: 25px; padding-top: 1%;">B.COM</h3>
+
+        <div class="container11" id="container11" >
+            </div>
+        
+        
+
+        
+        <div id="cart">
+
+         </div>
+    </section>
+</div>
+
+<hr>
+<div class="container3" id="container">
+    <section class="BBA" id="bba-cont">
+        <h3 style="text-align: center; font-size: 25px; padding-top: 1%;">B B A</h3>
+
+        <div class="container12" id="container12" >
+            </div>
+        
+        
+
+        
+        <div id="cart">
+
+         </div>
+    </section>
+</div>
+
+<!-- -------------------------- seller steps---------------------------------------------- -->
+
+<div class="sell-steps">
+    <h2>How to <span>SELL</span> your old books online on Re-SHARE?</h2>
+    <p>Well, you can sell your old used books very easily on Re-SHARE for actual cash.</p>
+    <p><span class="highlight">"Earning money by selling your old books is just  <strong> 4 steps</strong> away from you :)"</span></p>
+</div>
+
+<div class="steps-container">
+    <div class="step-card" style="height: 230px;"> 
+        <div class="step-number">Step 1</div>
+        <img src="img/login-step.avif" alt="Step 1 Icon">
+        <h3>Login to the Re-SHARE</h3>
+        <p>An user need to Login First before proceeding to the Further Steps.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 2</div>
+        <img src="img/sell-add.svg" alt="Step 2 Icon">
+        <h3>Post an ad for selling used books</h3>
+        <p>Post an ad on Re-SHARE describing your book details to sell your old books online.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 3</div>
+        <img src="img/set-price.svg" alt="Step 3 Icon">
+        <h3>Set the selling price for your books</h3>
+        <p>Set the price for your books at which you want to sell them.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 4</div>
+        <img src="img/money-rel.svg" alt="Step 4 Icon">
+        <h3>Get paid into your UPI/Bank account</h3>
+        <p>You will get money into your account once you receive an order for your book.</p>
+    </div>
+</div>          
+<!----------------------- Buy Steps --------------------------------------->
+<div class="Buy-steps">
+    <h2>How to <span>BUY</span> your old books in online on Re-SHARE?</h2>
+    <p>Well, you can Buy the books very easily on Re-SHARE.</p>
+    <p><span class="highlight">"Saving some good amount of money by buying used (preloved) books is just <strong>4 steps</strong> away from you :)"</span></p>
+</div>
+
+<div class="steps-container">
+    <div class="step-card" style="height: 230px;"> 
+        <div class="step-number">Step 1</div>
+        <img src="img/login-step.avif" alt="Step 1 Icon">
+        <h3>Login to the Re-SHARE</h3>
+        <p>An user need to Login First before proceeding to the Further Steps.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 2</div>
+        <img src="img/select book.jpg" alt="Step 2 Icon">
+        <h3>Select the used books you want</h3>
+        <p>Search from over thousands of used books listed on Re-SHARE.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 3</div>
+        <img src="img/place.jpg" alt="Step 3 Icon">
+        <h3>Place the order by making payement to Re-SHARE</h3>
+        <p>Then simply place the order by clicking on 'Buy Now' button.</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">Step 4</div>
+        <img src="img/order.jpg" alt="Step 4 Icon">
+        <h3>Get the books delivered at your doorstep</h3>
+        <p>The books will be delivered to you at your doorstep!</p>
+    </div>
+</div>        
+    <script src="script.js"></script>
+    <script>
+
+
+document.addEventListener("DOMContentLoaded", async function () {
+    try {
+        let response = await fetch("http://localhost:5000/getbooks", {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        let books = await response.json();
+        console.log('Fetched books:', books); // Log the raw data
+
+        if (!Array.isArray(books)) {
+            throw new Error('Expected an array of books');
+        }
+
+        books.forEach(book => {
+            let containerId;
+            console.log('Processing book:', book); // Log each book
+
+            // Adjust these based on your actual DB field names
+            if (book.bookCategory?.toLowerCase().includes('bcom')) {
+                containerId = "container11";
+            } else if (book.bookCategory?.toLowerCase().includes('bba')) {
+                containerId = "container12";
+            } else if (book.bookCategory?.toLowerCase().includes('bca')) {
+                containerId = "container10";
+            } else {
+                console.warn('Unknown category:', book.bookCategory);
+                return;
+            }
+
+            let container = document.getElementById(containerId);
+            if (!container) {
+                console.error("Container not found:", containerId);
+                return;
+            }
+
+            let bookImage = book.bookImage 
+                ? `http://localhost:5000/uploads/${encodeURIComponent(book.bookImage.split('/').pop())}`
+                : "https://dummyimage.com/200x150/cccccc/000000.png&text=No+Image";
+
+            let bookCard = document.createElement("div");
+            bookCard.classList.add("book-card");
+            bookCard.innerHTML = `
+                <img src="${bookImage}" alt="${book.bookName}" class="book-img" style="height: 250px; width: 95%; object-fit: cover;">
+                <h3>${book.bookName}</h3>
+                <p style="font-size: 18px;" >₹ ${book.adPrice}</p>
+                <button class="add-to-cart" onclick="addToCart('${book.bookName}', '${bookImage}', '${book.adPrice}')">Add to Cart</button>
+            `;
+            container.appendChild(bookCard);
+        });
+
+    } catch (error) {
+        console.error("Error fetching or displaying books:", error);
+    }
+});
+
+    </script>
+ </body> 
+ 
+ <footer style="background-color: rgb(102, 224, 102); height: 50px;">
+    <iframe src="footer.html" width="100%" height="420" frameborder="0" scrolling="no"></iframe>
+        
+ </footer>    
+</html>

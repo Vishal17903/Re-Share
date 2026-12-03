@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Signup & Login | Re-SHARE</title>
+</head>
+<body>
+    <div class="auth-container">
+        <div id="signup" class="auth-box">
+            <h2>Seller Signup</h2>
+            <input type="text" id="signup-name" placeholder="Full Name" required>
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password" required>
+            <button onclick="registerSeller()">Sign Up</button>
+            <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+        </div>
+
+        <div id="login" class="auth-box hidden">
+            <h2>Seller Login</h2>
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button onclick="loginSeller()">Login</button>
+            <p>Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+        .auth-container {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .auth-box button {
+            width: 100%;
+            padding: 10px;
+            background: #1cdb3c;
+            color: rgb(235, 241, 235);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    
+    <script>
+        function toggleAuth(type) {
+            document.getElementById("signup").classList.toggle("hidden", type !== "signup");
+            document.getElementById("login").classList.toggle("hidden", type !== "login");
+        }
+        
+        async function registerSeller() {
+    const name = document.getElementById("signup-name").value;
+    const email = document.getElementById("signup-email").value;
+    const password = document.getElementById("signup-password").value;
+    
+    const response = await fetch("http://localhost:5000/seller/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+    });
+    
+    const data = await response.json();
+    alert(data.message);
+}
+
+        
+async function loginSeller() {
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+    
+    const response = await fetch("http://localhost:5000/seller/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+    });
+    
+    const data = await response.json();
+    if (response.ok) {
+        alert("Login successful!");
+        localStorage.setItem("sellerId", data.seller.id);
+        localStorage.setItem("token", data.token);
+        window.location.href = "admin.html";
+    } else {
+        alert(data.error);
+    }
+}
+
+    </script>
+</body>
+</html>
