@@ -247,7 +247,7 @@ function addToCart(productName, productImage, productPrices) {
   const cartItem = {
     name: productName,
     image: productImage,
-    price: productPrices // Store price as a number
+    price: price // Store price as a number
   };
 
   // Add item to cart
@@ -278,9 +278,15 @@ function updateTotalAmount() {
 document.addEventListener("DOMContentLoaded", updateCartCount);
 
 function loop() {
+  const container10 = document.getElementById("container10");
+  const container11 = document.getElementById("container11");
+  const container12 = document.getElementById("container12");
+
+  if (!container10 || !container11 || !container12) return;
+
   var proNames = ['Artificial Intelligence', 'C language', 'Computer Architecture', 'Database Design'];
   var images = ["img/pro-1.jpeg", "img/1-removebg-preview.png", "img/3.jpeg", "img/design.jpeg"];
-  var prices = [100, 110, 130, 100];
+  var prices = new Array(100, 110, 130, 100);
   var html = '';
 
   for (var i = 0; i < proNames.length; i++) {
@@ -289,21 +295,17 @@ function loop() {
         <img src="${images[i]}" alt="Product Image ${i + 1}" class="product-image" />
         <div class="details">
           <p id="proName">${proNames[i]}</p>
-      
-          <p class="price"><span>&#8377; ${prices[i]}</span></p>
+          <p class="price"><span>₹ ${prices[i]}</span></p>
           <button class="add-to-cart" onclick="addToCart('${proNames[i]}', '${images[i]}', ${prices[i]})">Add to Cart</button>
         </div>
       </div>
     `;
   }
-
-const container10 = document.getElementById("container10");
-if (!container10) return;
-container10.innerHTML = html;
+  container10.innerHTML = html;
 
   proNames = ['Statistics', 'Math', 'Science', 'Finance'];
   images = ["img/b.com-1.jpeg", "img/b.com-2.jpeg", "img/b.com-3.jpeg", "img/b.com-4.jpeg"];
-  prices = [100,120,110,100];
+  prices = new Array(100, 120, 110, 100);
   html = '';
 
   for (i = 0; i < proNames.length; i++) {
@@ -312,18 +314,17 @@ container10.innerHTML = html;
         <img src="${images[i]}" alt="Product Image ${i + 1}" class="product-image" />
         <div class="details">
           <p id="proName">${proNames[i]}</p>
-          <p class="price"><span>&#8377; ${prices[i]}</span></p>
+          <p class="price"><span>₹ ${prices[i]}</span></p>
           <button class="add-to-cart" onclick="addToCart('${proNames[i]}', '${images[i]}', ${prices[i]})">Add to Cart</button>
         </div>
       </div>
     `;
   }
-
-  document.getElementById('container11').innerHTML = html;
+  container11.innerHTML = html;
 
   proNames = ['Marketing Research', 'Bussiness Economics', 'Principles of Management', 'Finance'];
   images = ["img/marketresearch.jpeg", "img/buseconomics.jpeg", "img/prin-of-mgnt.jpeg", "img/pro-1.jpeg"];
-  prices = [100,120,110,100];
+  prices = new Array(100, 120, 110, 100);
   html = '';
 
   for (i = 0; i < proNames.length; i++) {
@@ -332,14 +333,13 @@ container10.innerHTML = html;
         <img src="${images[i]}" alt="Product Image ${i + 1}" class="product-image" />
         <div class="details">
           <p id="proName">${proNames[i]}</p>
-          <p class="price"><span>&#8377; ${prices[i]}</span></p>
+          <p class="price"><span>₹ ${prices[i]}</span></p>
           <button class="add-to-cart" onclick="addToCart('${proNames[i]}', '${images[i]}', ${prices[i]})">Add to Cart</button>
         </div>
       </div>
     `;
   }
-
-  document.getElementById('container12').innerHTML = html;
+  container12.innerHTML = html;
 }
 
 loop();
@@ -347,82 +347,86 @@ loop();
 function view() {
   window.location.href = "cart.html";
 }
-// user icon dropdown
+
+// User icon dropdown
 function toggleDropdown() {
-  document.querySelector(".user-dropdown").classList.toggle("active");
+  const dropdown = document.querySelector(".user-dropdown");
+  if (dropdown) {
+    dropdown.classList.toggle("active");
+  }
 }
 
 // Close dropdown when clicking outside
 document.addEventListener("click", function (event) {
   let dropdown = document.querySelector(".user-dropdown");
-  if (!dropdown.contains(event.target)) {
-      dropdown.classList.remove("active");
+  if (dropdown && !dropdown.contains(event.target)) {
+    dropdown.classList.remove("active");
   }
 });
 
-function signup() {
-  document.getElementById("signupForm").addEventListener("submit", async function(event) {
-    event.preventDefault(); // Prevent page refresh
+// User Signup Form
+const signupForm = document.getElementById("signupForm");
+if (signupForm) {
+  signupForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
     const username = document.getElementById("username").value;
     const contact = document.getElementById("signupContact").value;
     const password = document.getElementById("signupPassword").value;
-    
-
-    console.log("📩 Sending Data to Backend:", { username, contact, password });
 
     try {
-        const response = await fetch('/signup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, contact, password }),
-        });
+      const response = await fetch('/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, contact, password }),
+      });
 
-        const data = await response.text();
-        console.log("✅ Server Response:", data);
-        alert(data);
+      const data = await response.json();
+      if (response.ok) {
+        alert(data.message || "User created successfully!");
+      } else {
+        alert(data.error || "Signup failed");
+      }
     } catch (error) {
-        console.error("❌ Signup error:", error);
-        alert("Failed to signup. Check console for details.");
+      console.error("Signup error:", error);
+      alert("Failed to signup. Check console for details.");
     }
-});
+  });
 }
 
-// server login
+// User Login Form
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+  loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault(); // Prevent form from refreshing
+    const contact = document.getElementById("loginContact").value;
+    const password = document.getElementById("password").value;
 
-  const contact = document.getElementById("loginContact").value;
-  const password = document.getElementById("password").value;
-
-  if (!contact || !password) {
+    if (!contact || !password) {
       alert("Please enter both contact and password!");
       return;
-  }
+    }
 
-  try {
+    try {
       const response = await fetch('/login', {
-          method: 'POST',
-          headers: {
-              'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ contact, password }),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contact, password }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-    alert("Login successful!");
-
-    localStorage.setItem("token", data.token);
-
-    window.location.href = "index.html";
-     } else {
-          alert(data.error);
+        alert("Login successful!");
+        localStorage.setItem("token", data.token);
+        window.location.href = "index.html";
+      } else {
+        alert(data.error);
       }
-  } catch (error) {
+    } catch (error) {
       console.error("Login Error:", error);
       alert("Something went wrong. Please try again.");
-  }
-});
+    }
+  });
+}

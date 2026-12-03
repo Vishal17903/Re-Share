@@ -288,7 +288,7 @@
       async function loadBooks() {
         try {
           const sellerId = localStorage.getItem('userId');
-          const response = await fetch(`http://localhost:5000/getbooks`);
+          const response = await fetch(`/getbooks`);
           const books = await response.json();
           
           const bookList = document.getElementById('bookList');
@@ -411,7 +411,7 @@ document.getElementById("bookForm").addEventListener("submit", async function(ev
       // Order management
       async function loadOrders() {
     try {
-        const response = await fetch("http://localhost:5000/place-order"); 
+        const response = await fetch(`/place-order`); 
         if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
 
         const orders = await response.json();
@@ -486,7 +486,7 @@ document.addEventListener("DOMContentLoaded", loadOrders);
         const newStatus = prompt('Update order status (Pending, Completed, Cancelled):');
         if (newStatus && ['Pending', 'Completed', 'Cancelled'].includes(newStatus)) {
           try {
-            const response = await fetch(`http://localhost:5000/orders/update/${orderId}`, {
+            const response = await fetch(`/orders/update/${orderId}`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ status: newStatus })
@@ -520,7 +520,7 @@ document.addEventListener("DOMContentLoaded", loadOrders);
     const withdrawAmount = document.getElementById("withdrawAmount").value;
 
     try {
-        const response = await fetch("http://localhost:5000/request-payout", {
+        const response = await fetch("/request-payout", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -552,7 +552,7 @@ document.addEventListener("DOMContentLoaded", loadOrders);
 // Fetch all payout requests from the database
 async function fetchPayoutRequests() {
     try {
-        const response = await fetch("http://localhost:5000/get-payouts"); // No token needed
+        const response = await fetch("/get-payouts"); // No token needed
 
         const data = await response.json();
         const payoutList = document.getElementById("payoutList");
