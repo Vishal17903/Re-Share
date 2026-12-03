@@ -414,9 +414,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return;
             }
 
-            let bookImage = book.bookImage 
-                ? `http://localhost:5000/uploads/${encodeURIComponent(book.bookImage.split('/').pop())}`
-                : "https://dummyimage.com/200x150/cccccc/000000.png&text=No+Image";
+           let bookImage = book.bookImage
+    ? book.bookImage
+    : "https://dummyimage.com/200x150/cccccc/000000.png&text=No+Image";
 
             let bookCard = document.createElement("div");
             bookCard.classList.add("book-card");
