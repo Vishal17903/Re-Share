@@ -363,7 +363,7 @@ document.getElementById("bookForm").addEventListener("submit", async function(ev
     formData.append("bookImage", imageFile);
 
     try {
-        let response = await fetch("http://localhost:5000/addbook", {
+        let response = await fetch("/addbook", {
             method: "POST",
             body: formData,
         });
@@ -385,7 +385,7 @@ document.getElementById("bookForm").addEventListener("submit", async function(ev
       async function deleteBook(bookId) {
         if (confirm('Are you sure you want to delete this book?')) {
           try {
-            const response = await fetch(`http://localhost:5000/books/delete/${bookId}`, {
+            const response = await fetch(`/books/delete/${bookId}`, {
               method: 'DELETE'
             });
             

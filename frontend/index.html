@@ -376,7 +376,7 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
     try {
-        let response = await fetch("http://localhost:5000/getbooks", {
+        let response = await fetch("/getbooks", {
             method: "GET",
             headers: { "Content-Type": "application/json" },
         });

@@ -76,7 +76,7 @@
     const email = document.getElementById("signup-email").value;
     const password = document.getElementById("signup-password").value;
     
-    const response = await fetch("http://localhost:5000/seller/signup", {
+    const response = await fetch("/seller/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password })
