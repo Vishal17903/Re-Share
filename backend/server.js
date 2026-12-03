@@ -19,7 +19,7 @@ const {
 
 const sellerAuthRoutes = require("./routes/sellerAuthrote");
 const bookRoutes = require("./routes/bookroutes");
-const authMiddleware = require(".authMiddleware/Middleware/authMiddleware");
+const authMiddleware = require("./Middleware/authMiddleware");
 
 const app = express();
 app.set("trust proxy", 1); // Add this line right after creating app

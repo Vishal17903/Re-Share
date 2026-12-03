@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const { books } = require("../datastore");
-const authMiddleware = require("../middleware/authMiddleware");
+const authMiddleware = require("../Middleware/authMiddleware");
 
 // Add a book
 router.post("/add", authMiddleware, (req, res) => {
