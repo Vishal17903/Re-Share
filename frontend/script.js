@@ -114,7 +114,7 @@ const name = document.getElementById("signup-name").value;
 const email = document.getElementById("signup-email").value;
 const password = document.getElementById("signup-password").value;
 
-const response = await fetch("http://localhost:5000/seller/signup", {
+const response = await fetch('/seller/signup', {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ name, email, password })
@@ -129,7 +129,7 @@ async function loginSeller() {
 const email = document.getElementById("login-email").value;
 const password = document.getElementById("login-password").value;
 
-const response = await fetch("http://localhost:5000/seller/login", {
+const response = await fetch("/seller/login", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ email, password })
@@ -184,7 +184,7 @@ async function sellerSignup(event) {
   const contact = document.getElementById("sellerSignupContact").value;
   const password = document.getElementById("sellerSignupPassword").value;
 
-  const response = await fetch("http://localhost:5000/api/seller/signup", {
+  const response = await fetch("/api/seller/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username: name, contact, password })
@@ -205,7 +205,7 @@ async function sellerLogin(event) {
   const contact = document.getElementById("sellerLoginContact").value;
   const password = document.getElementById("sellerPassword").value;
 
-  const response = await fetch("http://localhost:5000/api/seller/login", {
+  const response = await fetch("/api/seller/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contact, password })
@@ -370,7 +370,7 @@ function signup() {
     console.log("📩 Sending Data to Backend:", { username, contact, password });
 
     try {
-        const response = await fetch('http://localhost:5000/signup', {
+        const response = await fetch('/signup', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, contact, password }),
@@ -400,7 +400,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 
   try {
-      const response = await fetch('http://localhost:5000/login', {
+      const response = await fetch('/login', {
           method: 'POST',
           headers: {
               'Content-Type': 'application/json',
