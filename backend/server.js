@@ -728,10 +728,6 @@ app.get("/", (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Re-SHARE server running on port ${PORT}`);
-    console.log("MongoDB is disabled. Using in-memory storage.");
-});
 
 
 app.listen(PORT, "0.0.0.0", () => {
