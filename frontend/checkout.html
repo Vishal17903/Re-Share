@@ -484,7 +484,7 @@
             try {
 
                 // 7. Send order to backend with JWT token
-const response = await fetch("http://127.0.0.1:5000/place-order", {
+const response = await fetch("/place-order", {
                     method: "POST",
 
                     headers: {
