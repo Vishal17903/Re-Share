@@ -297,7 +297,9 @@ function loop() {
     `;
   }
 
-  document.getElementById('container10').innerHTML = html;
+const container10 = document.getElementById("container10");
+if (!container10) return;
+container10.innerHTML = html;
 
   proNames = ['Statistics', 'Math', 'Science', 'Finance'];
   images = ["img/b.com-1.jpeg", "img/b.com-2.jpeg", "img/b.com-3.jpeg", "img/b.com-4.jpeg"];
